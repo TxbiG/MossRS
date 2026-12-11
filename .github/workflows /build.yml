@@ -147,3 +147,7 @@ jobs:
       - name: Cargo build
         working-directory: MossRS
         run: cargo build --workspace --all-features --release
+      - name: Build platformer example
+        working-directory: MossRS
+        run: cargo build --manifest-path examples/platformer/Cargo.toml --release
+
