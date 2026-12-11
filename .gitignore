@@ -1,7 +1,7 @@
 /target
 **/*.rs.bk
 Cargo.lock
-build/
+build/build
 cmake-build-*/
 .vscode/
 .idea/
