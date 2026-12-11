@@ -40,7 +40,7 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: MossRS/rust-toolchain.toml
+          toolchain: stable
           components: rustfmt, clippy
 
       - name: Install CMake
