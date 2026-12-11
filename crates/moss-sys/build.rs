@@ -43,7 +43,13 @@ fn main() {
     // checkout exposes stable C++ targets, link them here rather than making
     // Rust depend directly on the C++ ABI.
     if let Some(build_dir) = env::var_os("MOSS_BUILD_DIR") {
-        println!("cargo:rustc-link-search=native={}", Path::new(&build_dir).display());
+        let build_path = Path::new(&build_dir);
+        println!("cargo:rustc-link-search=native={}", build_path.display());
+        if cfg!(target_os = "windows") {
+            println!("cargo:rustc-link-search=native={}", build_path.join("Release").display());
+        }
+        // Replace "moss" with the actual library target name defined in CMoss's CMakeLists.txt
+        println!("cargo:rustc-link-lib=static=moss");
     }
 
     let bindings = bindgen::Builder::default()
