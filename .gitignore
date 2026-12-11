@@ -1,7 +1,43 @@
-/target
+# ==========================================
+# Rust / Cargo Build Artifacts
+# ==========================================
+/target/
 **/*.rs.bk
+*.pdb
+
+# Cargo.lock:
+# - Keep ignored if this is a reusable library crate (default).
+# - Remove this line if this is an end-user binary/application.
 Cargo.lock
-build/build
+
+# ==========================================
+# C Build & Shared Libraries (cc crate / CMake)
+# ==========================================
+build//build
 cmake-build-*/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# ==========================================
+# Generated Rust FFI Bindings (bindgen)
+# ==========================================
+# Uncomment if you generate bindings into your src/ folder instead of OUT_DIR:
+# src/bindings.rs
+# *_bindings.rs
+
+# ==========================================
+# IDEs & OS
+# ==========================================
 .vscode/
 .idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
