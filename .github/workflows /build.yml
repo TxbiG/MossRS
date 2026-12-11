@@ -36,8 +36,8 @@ jobs:
       - name: Checkout Moss
         uses: actions/checkout@v5
         with:
-          repository: TxbiG/Moss
-          path: Moss
+          repository: TxbiG/CMoss
+          path: CMoss
           submodules: recursive
 
       - name: Install Rust
@@ -61,6 +61,7 @@ jobs:
             llvm \
             libclang-dev \
             ninja-build \
+            libasound2-dev \
             pkg-config \
             libgl1-mesa-dev \
             libvulkan-dev \
@@ -101,7 +102,7 @@ jobs:
       - name: Configure Moss paths
         shell: bash
         run: |
-          echo "MOSS_DIR=$GITHUB_WORKSPACE/Moss" >> "$GITHUB_ENV"
+          echo "MOSS_DIR=$GITHUB_WORKSPACE/CMoss" >> "$GITHUB_ENV"
           echo "MOSSRS_DIR=$GITHUB_WORKSPACE/MossRS" >> "$GITHUB_ENV"
 
       - name: Configure Moss - Windows
