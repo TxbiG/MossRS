@@ -25,13 +25,13 @@ jobs:
 
     steps:
       - name: Checkout MossRS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: MossRS
           submodules: recursive
 
       - name: Checkout CMoss
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: TxbiG/CMoss
           path: CMoss
